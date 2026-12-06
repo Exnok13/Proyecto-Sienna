@@ -99,7 +99,6 @@ services:
       replicas: 2
       restart_policy:
         condition: on-failure
-
   ai_service:
     build: ./services/ai-service
     env_file:
