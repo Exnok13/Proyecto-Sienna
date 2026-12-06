@@ -20,4 +20,4 @@ scripts/backups/
 .DS_Store
 Thumbs.db
 .vscode/
-*.save
+*.saveinfrastructure/certs/*.key
