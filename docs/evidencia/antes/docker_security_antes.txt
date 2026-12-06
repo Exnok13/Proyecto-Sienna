@@ -1,0 +1,7 @@
+/proyecto-sienna-frontend-1 | User=nginx | ReadOnly=false | CapDrop=[] | Binds=[]
+/proyecto-sienna-backend-2 | User=node | ReadOnly=false | CapDrop=[] | Binds=[]
+/proyecto-sienna-backend-1 | User=node | ReadOnly=false | CapDrop=[] | Binds=[]
+/proyecto-sienna-gateway-1 | User=nginx | ReadOnly=false | CapDrop=[] | Binds=[]
+/proyecto-sienna-ai_service-1 | User=appuser | ReadOnly=false | CapDrop=[] | Binds=[]
+/proyecto-sienna-database-1 | User= | ReadOnly=false | CapDrop=[] | Binds=[sienna_pg_data:/var/lib/postgresql/data:rw]
+/proyecto-sienna-portainer-1 | User= | ReadOnly=false | CapDrop=[] | Binds=[portainer_data:/data:rw /var/run/docker.sock:/var/run/docker.sock:rw]

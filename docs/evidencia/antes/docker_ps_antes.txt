@@ -1,0 +1,8 @@
+CONTAINER ID   IMAGE                           COMMAND                  CREATED          STATUS                    PORTS                                 NAMES
+0d29062483e2   proyecto-sienna-frontend        "/docker-entrypoint.…"   21 minutes ago   Up 21 minutes (healthy)   80/tcp                                proyecto-sienna-frontend-1
+db18d5c501f3   proyecto-sienna-backend         "docker-entrypoint.s…"   21 minutes ago   Up 21 minutes (healthy)   4000/tcp                              proyecto-sienna-backend-2
+3fc16c39b65c   proyecto-sienna-backend         "docker-entrypoint.s…"   21 minutes ago   Up 21 minutes (healthy)   4000/tcp                              proyecto-sienna-backend-1
+4828ff7b76b9   proyecto-sienna-gateway         "/docker-entrypoint.…"   21 minutes ago   Up 21 minutes             0.0.0.0:80->80/tcp, [::]:80->80/tcp   proyecto-sienna-gateway-1
+6e747e5c19b4   proyecto-sienna-ai_service      "uvicorn app:app --h…"   21 minutes ago   Up 21 minutes (healthy)   8000/tcp                              proyecto-sienna-ai_service-1
+125c131a3c59   postgres:14-alpine              "docker-entrypoint.s…"   21 minutes ago   Up 21 minutes (healthy)   5432/tcp                              proyecto-sienna-database-1
+3a962c4478bb   portainer/portainer-ce:latest   "/portainer"             21 minutes ago   Up 21 minutes             8000/tcp, 9000/tcp, 9443/tcp          proyecto-sienna-portainer-1

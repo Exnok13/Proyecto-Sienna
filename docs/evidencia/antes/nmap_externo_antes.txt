@@ -1,0 +1,13 @@
+# Nmap 7.98 scan initiated Sat Dec  5 23:00:13 2026 as: nmap -sV -Pn -oN docsevidenciaantesnmap_externo_antes.txt 54.175.241.193
+Nmap scan report for ec2-54-175-241-193.compute-1.amazonaws.com (54.175.241.193)
+Host is up (0.00036s latency).
+Not shown: 996 filtered tcp ports (no-response)
+PORT     STATE  SERVICE    VERSION
+22/tcp   open   ssh        OpenSSH 10.2p1 Ubuntu 2ubuntu3.8 (Ubuntu Linux; protocol 2.0)
+80/tcp   open   http       nginx 1.25.3
+443/tcp  closed https
+9000/tcp closed cslistener
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Sat Dec  5 23:00:24 2026 -- 1 IP address (1 host up) scanned in 11.07 seconds
