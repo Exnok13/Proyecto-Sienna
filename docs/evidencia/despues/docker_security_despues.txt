@@ -1,0 +1,7 @@
+Thu Dec 10 01:23:23 UTC 2026
+/proyecto-sienna-gateway-1 | User=nginx | ReadOnly=true | CapDrop=[ALL] | SecurityOpt=[no-new-privileges:true]
+/proyecto-sienna-frontend-1 | User=nginx | ReadOnly=true | CapDrop=[ALL] | SecurityOpt=[no-new-privileges:true]
+/proyecto-sienna-backend-1 | User=node | ReadOnly=true | CapDrop=[ALL] | SecurityOpt=[no-new-privileges:true]
+/proyecto-sienna-backend-2 | User=node | ReadOnly=true | CapDrop=[ALL] | SecurityOpt=[no-new-privileges:true]
+/proyecto-sienna-database-1 | User= | ReadOnly=false | CapDrop=[ALL] | SecurityOpt=[no-new-privileges:true]
+/proyecto-sienna-ai_service-1 | User=appuser | ReadOnly=true | CapDrop=[ALL] | SecurityOpt=[no-new-privileges:true]

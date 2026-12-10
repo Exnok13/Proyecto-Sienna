@@ -1,0 +1,16 @@
+Mon Dec  7 19:26:23 UTC 2026
+HTTP/2 200 
+server: nginx
+date: Mon, 07 Dec 2026 19:26:23 GMT
+content-type: text/html
+content-length: 465
+last-modified: Sun, 06 Dec 2026 02:05:58 GMT
+etag: "6b14c306-1d1"
+accept-ranges: bytes
+strict-transport-security: max-age=31536000; includeSubDomains
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: geolocation=(), microphone=(), camera=()
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self';
+

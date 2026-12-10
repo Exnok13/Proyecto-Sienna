@@ -1,23 +1,17 @@
-# Archivo de secretos
 .env
 *.env
-
-# Dependencias y cachés
 node_modules/
 __pycache__/
 *.pyc
-
-# Builds
 dist/
 build/
-
-# Backups y datos de base de datos
 pgdata/
 *.sql
+*.enc
 scripts/backups/
-
-# Archivos temporales del sistema y editores
 .DS_Store
 Thumbs.db
 .vscode/
-*.saveinfrastructure/certs/*.key
+*.save
+infrastructure/certs/*.key
+scripts/renovacion_tls.log

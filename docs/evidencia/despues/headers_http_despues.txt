@@ -1,0 +1,9 @@
+Mon Dec  7 19:26:06 UTC 2026
+HTTP/1.1 301 Moved Permanently
+Server: nginx
+Date: Mon, 07 Dec 2026 19:26:06 GMT
+Content-Type: text/html
+Content-Length: 162
+Connection: keep-alive
+Location: https://localhost/
+

@@ -1,0 +1,8 @@
+Thu Dec 10 01:23:10 UTC 2026
+NAMES                          IMAGE                        STATUS                PORTS
+proyecto-sienna-gateway-1      proyecto-sienna-gateway      Up 2 days (healthy)   0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp
+proyecto-sienna-frontend-1     proyecto-sienna-frontend     Up 2 days (healthy)   80/tcp
+proyecto-sienna-backend-1      proyecto-sienna-backend      Up 2 days (healthy)   4000/tcp
+proyecto-sienna-backend-2      proyecto-sienna-backend      Up 2 days (healthy)   4000/tcp
+proyecto-sienna-database-1     postgres:14.15-alpine        Up 2 days (healthy)   5432/tcp
+proyecto-sienna-ai_service-1   proyecto-sienna-ai_service   Up 2 days (healthy)   8000/tcp
