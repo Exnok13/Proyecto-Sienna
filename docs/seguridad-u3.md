@@ -1,7 +1,7 @@
 # Documentación de Seguridad — Unidad 3
 **Proyecto:** Plataforma Premios Pedro Sienna  
 **Integrantes:** Luis Benavides Guerrero y Martín Fuentes  
-**Infraestructura:** AWS EC2 (`3.80.113.133`, Ubuntu Linux) con Docker Compose (6 servicios)
+**Infraestructura:** AWS EC2 (`54.175.241.193`, Ubuntu Linux) con Docker Compose (5 servicios / 6 contenedores activos)
 
 ---
 
@@ -14,6 +14,8 @@
 
 ### 1.2 Servicios, Contenedores y Gateway Nginx
 Los contenedores de aplicación (`gateway`, `frontend`, `backend` con 2 réplicas y `ai_service`) operan sin privilegios `root`. Únicamente el contenedor de base de datos (`postgres:14.15-alpine`) requiere inicialización privilegiada temporal para gestionar permisos de su volumen persistente antes de bajar privilegios al usuario `postgres`.
+* **Inmutabilidad y privilegios mínimos:** Se configuraron sistemas de archivos de solo lectura (`read_only: true` con `tmpfs` para rutas temporales), eliminación de capacidades del kernel (`cap_drop: [ALL]`) y bloqueo de escalada de privilegios (`no-new-privileges:true`).
+* **Eliminación de superficies innecesarias:** Se retiró Portainer junto con la exposición del socket de Docker (`/var/run/docker.sock`) y se aislaron los servicios internos mediante la red `backend_net` (`internal: true`).
 * **Ocultamiento de versión y cabeceras HTTP de seguridad:** En el gateway Nginx se aplicó `server_tokens off;` (ocultando `nginx 1.25.3`) y se configuraron las cabeceras:
   * `Strict-Transport-Security: max-age=31536000; includeSubDomains`
   * `X-Frame-Options: SAMEORIGIN`
@@ -51,7 +53,7 @@ Se aplica defensa en profundidad en dos capas (script reproducible en `scripts/f
 | **9000/tcp y otros** | Bloqueado | Eliminado | Servicios administrativos/internos cerrados hacia Internet |
 
 ### 3.2 Segmentación de Redes Docker
-Únicamente el contenedor `proyecto-sienna-gateway-1` publica puertos al host (`80` y `443`). Los servicios `frontend` (`80/tcp`), `backend-1` y `backend-2` (`4000/tcp`), `ai_service` (`8000/tcp`) y `database` (`5432/tcp`) se comunican exclusivamente a través de redes internas de Docker, impidiendo el acceso directo desde el exterior.
+Únicamente el contenedor `proyecto-sienna-gateway-1` publica puertos al host (`80` y `443`). Los contenedores `frontend` (`80/tcp`), `backend-1` y `backend-2` (`4000/tcp`), `ai_service` (`8000/tcp`) y `database` (`5432/tcp`) se comunican exclusivamente a través de redes internas de Docker, impidiendo el acceso directo desde el exterior.
 
 ---
 
@@ -62,7 +64,7 @@ Todas las salidas originales se encuentran en `docs/evidencia/antes/` y `docs/ev
 | Control / Herramienta | Antes (Línea Base) | Después (Hardening) | Mejora Evidenciada |
 | :--- | :--- | :--- | :--- |
 | **Lynis (Hardening Index)** | `64` | `66` | +2 puntos por endurecimiento SSH, `sysctl`, UFW, `fail2ban` y `rkhunter` |
-| **Nmap externo (`3.80.113.133`)** | `22/tcp` (OpenSSH 10.2p1), `80/tcp` (nginx 1.25.3); 996 filtrados | Solo `80/tcp` (nginx) y `443/tcp` (nginx); 998 filtrados | SSH oculto al exterior, TLS activo y versión de Nginx oculta |
+| **Nmap externo (`54.175.241.193`)** | `22/tcp` (OpenSSH 10.2p1), `80/tcp` (nginx 1.25.3); 996 filtrados | Solo `80/tcp` (nginx) y `443/tcp` (nginx); 998 filtrados | SSH oculto al exterior, TLS activo y versión de Nginx oculta |
 | **Firewall del SO (UFW)** | Inactivo | Activo (`default deny incoming`, solo `22`, `80`, `443`) | Control perimetral activo a nivel de host |
 | **Cabeceras HTTP/HTTPS** | HTTP plano sin cabeceras de seguridad | `301` a HTTPS, `HTTP/2`, HSTS, CSP, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` | Protección contra downgrade, clickjacking, XSS y MIME sniffing |
 | **Auditoría TLS (`nmap`)** | Sin HTTPS configurado | Solo `TLSv1.2` y `TLSv1.3`, `least strength: A` | Cifrado en tránsito robusto sin versiones obsoletas |
