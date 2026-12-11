@@ -1,7 +1,7 @@
 # Documentación de Seguridad — Unidad 3
 **Proyecto:** Plataforma Premios Pedro Sienna  
 **Integrantes:** Luis Benavides Guerrero y Martín Fuentes  
-**Infraestructura:** AWS EC2 (`54.175.241.193`, Ubuntu Linux) con Docker Compose (5 servicios / 6 contenedores activos)
+**Infraestructura:** AWS EC2 (Ubuntu Linux) con Docker Compose (5 servicios / 6 contenedores activos)
 
 ---
 
